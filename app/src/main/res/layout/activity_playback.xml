@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <com.google.android.exoplayer2.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:resize_mode="fit"
+        app:surface_type="surface_view"
+        app:use_controller="false" />
+
+    <ProgressBar
+        android:id="@+id/buffering"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- 播放信息与控制层 -->
+    <LinearLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#B3000000"
+            android:orientation="vertical"
+            android:paddingLeft="48dp"
+            android:paddingTop="22dp"
+            android:paddingRight="48dp"
+            android:paddingBottom="22dp">
+
+            <TextView
+                android:id="@+id/channelName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/channelGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/controlBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#B3000000"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="18dp"
+            android:paddingBottom="26dp">
+
+            <TextView
+                android:id="@+id/btnPrev"
+                style="@style/TvButton"
+                android:layout_marginEnd="14dp"
+                android:text="◀ 上一台" />
+
+            <TextView
+                android:id="@+id/btnPlay"
+                style="@style/TvButton.Primary"
+                android:layout_marginEnd="14dp"
+                android:minWidth="120dp"
+                android:text="暂停" />
+
+            <TextView
+                android:id="@+id/btnNext"
+                style="@style/TvButton"
+                android:layout_marginEnd="14dp"
+                android:text="下一台 ▶" />
+
+            <TextView
+                android:id="@+id/btnExit"
+                style="@style/TvButton"
+                android:text="返回列表" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 换台提示 -->
+    <TextView
+        android:id="@+id/osd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="64dp"
+        android:background="@drawable/bg_panel"
+        android:paddingLeft="28dp"
+        android:paddingTop="16dp"
+        android:paddingRight="28dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/text_primary"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- 出错提示 -->
+    <LinearLayout
+        android:id="@+id/errorView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingLeft="60dp"
+        android:paddingRight="60dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="这个频道暂时播不了"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <ScrollView
+            android:layout_width="920dp"
+            android:layout_height="148dp"
+            android:layout_marginTop="12dp"
+            android:scrollbars="vertical">
+
+            <TextView
+                android:id="@+id/errorText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnRetry"
+                style="@style/TvButton.Primary"
+                android:layout_marginEnd="12dp"
+                android:text="重试" />
+
+            <TextView
+                android:id="@+id/btnCompat"
+                style="@style/TvButton"
+                android:layout_marginEnd="12dp"
+                android:text="开兼容模式重试" />
+
+            <TextView
+                android:id="@+id/btnDiag"
+                style="@style/TvButton"
+                android:layout_marginEnd="12dp"
+                android:text="网络诊断" />
+
+            <TextView
+                android:id="@+id/btnNextOnError"
+                style="@style/TvButton"
+                android:text="换一个频道" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
