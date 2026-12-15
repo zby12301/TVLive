@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 电视端 Banner（Leanback 桌面横图）。矢量绘制，避免仓库里存二进制 PNG -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
+
+    <path
+        android:fillColor="#13233A"
+        android:pathData="M28,44 L236,44 A12,12 0 0 1 248,56 L248,124 A12,12 0 0 1 236,136 L28,136 A12,12 0 0 1 16,124 L16,56 A12,12 0 0 1 28,44 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M104,68 L160,90 L104,112 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M92,146 L156,146 L156,152 L92,152 Z" />
+
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M268,64 L292,64 A8,8 0 0 1 300,72 L300,116 A8,8 0 0 1 292,124 L268,124 A8,8 0 0 1 260,116 L260,72 A8,8 0 0 1 268,64 Z" />
+</vector>
